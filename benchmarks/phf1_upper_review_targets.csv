@@ -1,0 +1,3 @@
+candidate,auto_y_cropped_px,review_y_cropped_px,review_y_original_px,notes
+U01,72,50,650,"Reviewer approximate position; current min_y=55 screening excludes this location"
+U03,258,190,790,"Reviewer approximate position; near prior U02 at 202.5; re-evaluate assignment and de-duplication"
