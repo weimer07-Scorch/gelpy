@@ -1,6 +1,6 @@
 """Regression checks for GelPy-AMP's unsmoothed raw-trough discovery."""
 import numpy as np
-from gelpy_amp.raw_troughs import detect_dark_troughs, raw_vertical_profile, discover_in_thirds
+from gelpy.amp_raw_troughs import detect_dark_troughs, raw_vertical_profile, discover_in_thirds
 
 
 def test_two_dark_troughs_without_smoothing():
