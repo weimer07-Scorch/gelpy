@@ -1,0 +1,12 @@
+# 0007493 lane geometry correction before band discovery
+
+Source: native uploaded `0007493_01_Chemi(1).TIF`, shape (943,992), float16. **Correction is provisional and requires researcher visual review**.
+
+Previous x-fixed lane centers [205,253,301,350,399,447,496,535] were not fit to the y-dependent tilt. Re-evaluated raw full-resolution horizontal signal fingerprints from y=325 to 670 (every 15 pixels). High-pass profile correlation against a reference y=355 outside the central marker region measured a shared leftward displacement: from +4 px at y325, 0 at y355, -13 at y505, to -16 at y650 relative to the reference, with the top y315 anchor inferred near +5 px. Thus horizontal migration from around y315 to y650 is about 21px left, sufficient to invalidate fixed-x faint-band ROIs.
+
+Eight lanes anchored independently to the strong upper band at y310–325 by intensity-weighted center. A shared monotonic/piecewise trend of global x displacement is applied with small lane-specific residual adjustments only where plausible lower-row ridge support is seen. **Lanes 7 and 8 use shared migration alone**, without further per-lane lower-region refinement, because nearby central marker signal can contaminate lane tracks. End-to-end lane center x at y315 vs y600, lane1..8:
+- y315: [205.4,254.7,297.2,346.2,396.5,443.3,489.8,533.0]
+- y600: [190.7,235.0,275.9,327.7,372.7,417.0,468.5,511.6].
+Extraction remains exactly 20 native pixels wide at every y, following x(y) without image warping and without changing native pixel intensities.
+
+The previous C01–C05 positional and duplicate CV estimates were generated on incorrectly fixed-x extraction windows; **all are superseded as quantitative evidence**, not simply to be offset cosmetically. Raw corrected vertical profiles have been re-extracted, but **new band identities and background measurements have not yet been assigned**, pending visual approval and separate marker spillover QC. The corrected geometry and full reproducible source are in exported conversation package `GelPy_AMP_7493_lane_geometry_correction.zip`: centerline CSV, global drift diagnostic, per-lane QC, native-signal profiles, and lane overlays. No code changed in pinned GelPy baseline.
